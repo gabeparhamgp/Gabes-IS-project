@@ -1,0 +1,59 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+    margin: 0;
+    background-color: #f5f5ed;
+    color: #17382f;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+.navigation, main, .footer { width: min(92%, 70rem); margin: auto; }
+.navigation, .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 0;
+    font-size: clamp(.82rem, 2vw, 1rem);
+}
+a { color: #075d4c; font-weight: 700; text-underline-offset: .25em; }
+a:hover { color: #963510; }
+.hero, .film { display: grid; align-items: center; gap: 2rem; }
+.hero {
+    background: #123c32;
+    color: white;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border-radius: 1.25rem;
+}
+.hero img { display: block; width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: .75rem; }
+.label { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; margin: 0 0 .8rem; }
+.hero .label { color: #ceee87; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.035em; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+h3 { font-size: 1.35rem; }
+section { margin: 4rem 0; }
+.phases { display: grid; padding: 0; gap: 1rem; margin-top: 1.75rem; list-style: none; }
+.card {
+    height: 100%;
+    background: white;
+    padding: 1.6rem;
+    border-radius: 1rem;
+    border-top: .35rem solid #8bb553;
+}
+.card::before { content: "0" counter(list-item); display: block; color: #17634c; font-weight: 800; margin-bottom: .75rem; }
+.card ul { padding-left: 1.15rem; }
+.card li { margin-top: .85rem; }
+.film, .footer { border-top: 1px solid #b6c8bb; }
+.film { padding-top: 3rem; }
+iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 1rem; }
+.dashboard { overflow: auto; background: white; border: 1px solid #b6c8bb; }
+tableau-viz { display: block; min-width: 48rem; }
+.footer { font-weight: 600; flex-wrap: wrap; gap: 1rem; }
+@media (min-width: 52rem) {
+    .hero { grid-template-columns: 1.2fr 1fr; }
+    .phases { grid-template-columns: repeat(3, 1fr); }
+    .film { grid-template-columns: 2fr 3fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}

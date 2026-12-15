@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Distance Running &amp; Marathon Training | Gabriel Parham</title>
+    <link rel="stylesheet" href="css/scratch-styles.css">
+</head>
+<body id="top">
+    <div class="navigation" role="navigation" aria-label="Main">
+        <a href="index.html">← Résumé</a>
+        <a href="#tableau-section">Race results ↓</a>
+        <a href="webapp.html">Web app →</a>
+    </div>
+    <main>
+        <div class="hero">
+            <div>
+                <p class="label">Gabriel Parham &nbsp; / &nbsp; 26.2 miles</p>
+                <h1>Distance Running &amp; Marathon Training</h1>
+                <p>How do you get from your first easy miles to the starting line? Here’s how I’d break down a marathon build.</p>
+            </div>
+            <img src="assets/img/gabe.jpg" alt="Gabriel Parham wearing a suit in a sunlit field with mountains behind him">
+        </div>
+
+        <section aria-labelledby="plan">
+            <h2 id="plan">Three phases of marathon training</h2>
+            <ol class="phases">
+                <li>
+                    <div class="card">
+                        <h3>Build a base</h3>
+                        <ul>
+                            <li>Set a weekly routine of easy runs at a conversational pace.</li>
+                            <li>Gradually extend one weekend run and follow it with a recovery day.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div class="card">
+                        <h3>Practice race pace</h3>
+                        <ul>
+                            <li>Run a few stretches at goal marathon pace during longer outings.</li>
+                            <li>Test the shoes, drinks and fuel you plan to use on race day.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div class="card">
+                        <h3>Taper and race</h3>
+                        <ul>
+                            <li>Reduce weekly mileage while keeping a few short race-pace efforts.</li>
+                            <li>Start the race under control and settle into the rhythm you practiced.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="film">
+            <div>
+                <p class="label">BYU Vocal Point</p>
+                <h2>Nearer, My God, to Thee</h2>
+                <p>Take a break from training to hear BYU Vocal Point perform the hymn “Nearer, My God, to Thee” a cappella.</p>
+                <a id="watch-video" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=c0_s6qO0v0s">Watch on YouTube ↗</a>
+            </div>
+            <iframe id="performance" src="https://www.youtube.com/embed/c0_s6qO0v0s"
+                title="BYU Vocal Point – Nearer, My God, to Thee"
+                referrerpolicy="strict-origin-when-cross-origin"
+                loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </section>
+
+        <script>
+            // YouTube returned 404 for the original ID. Use the official upload
+            // when YouTube cannot supply embed metadata for that video.
+            const video = document.getElementById('performance');
+            const watch = document.getElementById('watch-video');
+            function useOfficialUpload() {
+                video.src = 'https://www.youtube.com/embed/WyxXGdG3-Io';
+                watch.href = 'https://www.youtube.com/watch?v=WyxXGdG3-Io';
+            }
+            fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(watch.href))
+                .then(response => {
+                    if (!response.ok) useOfficialUpload();
+                })
+                .catch(useOfficialUpload);
+        </script>
+
+        <section id="tableau-section">
+            <p class="label">Explore the data</p>
+            <h2>2024 New York City Marathon results</h2>
+            <p>Explore the finish times in Brian Rock’s interactive dashboard.
+                <a href="https://public.tableau.com/app/profile/brian.rock2158/viz/ExploretheResultsofthe2024NewYorkCityMarathon/2024NYCMarathon">Open in Tableau Public ↗</a>
+            </p>
+            <div class="dashboard">
+                <tableau-viz src="https://public.tableau.com/views/ExploretheResultsofthe2024NewYorkCityMarathon/2024NYCMarathon"
+                    width="100%" height="850" hide-tabs toolbar="bottom"></tableau-viz>
+            </div>
+            <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+        </section>
+    </main>
+    <div class="footer" role="contentinfo">
+        <span>Gabriel Parham</span>
+        <a href="index.html">← Résumé</a>
+        <a href="webapp.html">Web app →</a>
+        <a href="#top">Back to Top ↑</a>
+    </div>
+</body>
+</html>
