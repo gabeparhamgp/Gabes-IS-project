@@ -40,7 +40,7 @@ section { margin: 4rem 0; }
     border-radius: 1rem;
     border-top: .35rem solid #8bb553;
 }
-.card::before { content: "0" counter(list-item); display: block; color: #17634c; font-weight: 800; margin-bottom: .75rem; }
+.card h3::before { content: counter(list-item) '. '; color: #17634c; font-weight: 800; }
 .card ul { padding-left: 1.15rem; }
 .card li { margin-top: .85rem; }
 .film, .footer { border-top: 1px solid #b6c8bb; }
